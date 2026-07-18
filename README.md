@@ -15,6 +15,23 @@ já está configurado para chamar este servidor em `http://localhost:3333`
 
 ## Instalação
 
+### Instalação rápida (recomendada para um computador novo)
+
+1. Copie a pasta `printer` inteira (ou clone o repositório) para o computador.
+2. Instale o [Node.js](https://nodejs.org/) se ainda não tiver.
+3. Dê duplo-clique em **`install.bat`**.
+
+   Ele sozinho vai:
+   - criar o `.env` a partir do `.env.example` (se ainda não existir);
+   - rodar `npm install`;
+   - compilar o projeto (`npm run build`);
+   - registrar o servidor para iniciar automaticamente no login do Windows
+     (chama `scripts/install-autostart.ps1`, ver seção abaixo).
+4. Edite o `.env` gerado e ajuste `PRINTER_INTERFACE` para a impressora
+   desse computador (ver seção **Configuração**).
+
+### Instalação manual
+
 ```bash
 cd printer
 npm install
