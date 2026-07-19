@@ -5,11 +5,23 @@ import printRouter from "./routes/print.routes";
 
 const app = express();
 
+// Chrome exige esse header para permitir que uma página pública (ex: painel no Netlify)
+// acesse um servidor rodando em localhost/rede privada (Private Network Access).
+// Sem isso, o preflight OPTIONS é bloqueado silenciosamente e a requisição nunca chega aqui.
+// Precisa vir ANTES do cors(), pois o cors() já responde e encerra o OPTIONS sem chamar next().
+app.use((req, res, next) => {
+    if (req.headers["access-control-request-private-network"]) {
+        res.setHeader("Access-Control-Allow-Private-Network", "true");
+    }
+    next();
+});
+
 app.use(
     cors({
         origin: process.env.CORS_ORIGIN || "*",
     })
 );
+
 app.use(express.json());
 
 app.use("/pr", printRouter);
