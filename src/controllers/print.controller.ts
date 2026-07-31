@@ -14,6 +14,7 @@ export class PrintController {
 
     async print(req: Request, res: Response) {
         try {
+            console.log("Pedido recebido para impressao:", req.body);
             const result = await PrintService.imprimirPedido(req.body);
             return res.json(result);
         } catch (error: any) {

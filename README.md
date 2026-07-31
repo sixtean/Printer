@@ -13,6 +13,19 @@ já está configurado para chamar este servidor em `http://localhost:3333`
 | POST   | `/pr/print`     | Imprime um pedido (`body`: objeto `Pedido`)              |
 | POST   | `/pr/low-stock` | Imprime relatório de estoque baixo (`body`: `{ items }`) |
 
+## Eventos Socket.IO
+
+O servidor também sobe um servidor Socket.IO na mesma porta (`ws://localhost:3333`),
+permitindo que o painel acompanhe o status da impressora e dos trabalhos de impressão
+em tempo real, sem precisar dar refresh ou ficar chamando `/pr/status` manualmente.
+
+| Evento              | Quando dispara                                                  | Payload                                                        |
+|---------------------|-------------------------------------------------------------------|-----------------------------------------------------------------|
+| `printer:status`    | Ao conectar e a cada `PRINTER_HEARTBEAT_INTERVAL` (padrão 15s)   | `{ connected, interface, checkedAt, error? }`                   |
+| `print:job:start`   | Início de um teste, pedido ou relatório de estoque baixo        | `{ type: "test"\|"order"\|"low-stock", code?, count?, at }`      |
+| `print:job:success` | Job concluído com sucesso                                        | `{ type, code?, count?, message?, at }`                          |
+| `print:job:error`   | Job falhou (impressora offline, erro de comunicação, etc.)      | `{ type, code?, message, at }`                                   |
+
 ## Instalação
 
 ### Instalação rápida (recomendada para um computador novo)

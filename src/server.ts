@@ -1,7 +1,11 @@
 import "dotenv/config";
+import http from "http";
 import express from "express";
 import cors from "cors";
 import printRouter from "./routes/print.routes";
+import { initSocket } from "./socket";
+import { startHeartbeat } from "./services/heartbeat.service";
+import { resolveCorsOrigin } from "./config/cors";
 
 const app = express();
 
@@ -18,7 +22,7 @@ app.use((req, res, next) => {
 
 app.use(
     cors({
-        origin: process.env.CORS_ORIGIN || "*",
+        origin: resolveCorsOrigin(),
     })
 );
 
@@ -28,6 +32,11 @@ app.use("/pr", printRouter);
 
 const PORT = Number(process.env.PORT) || 3333;
 
-app.listen(PORT, () => {
+const httpServer = http.createServer(app);
+initSocket(httpServer);
+startHeartbeat();
+
+httpServer.listen(PORT, () => {
     console.log(`Servidor de impressão rodando em http://localhost:${PORT}`);
+    console.log(`Socket.IO ativo em ws://localhost:${PORT}`);
 });
